@@ -1,0 +1,179 @@
+/* frontend/src/App.css */
+
+/* Main App Layout - This is the key to the fix */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Lock the entire app to the viewport height */
+  overflow: hidden; /* Prevent the main page from scrolling */
+  background-color: #0d1117;
+}
+
+.app-header {
+  padding: 10px 24px;
+  background-color: #161b22;
+  border-bottom: 1px solid #30363d;
+  flex-shrink: 0; /* Prevent the header from shrinking */
+}
+
+.app-header h1 {
+  color: #c9d1d9;
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+.main-content {
+  display: flex;
+  flex-grow: 1; /* Allow this section to fill the remaining vertical space */
+  overflow: hidden; /* Contain the children panels */
+}
+
+.left-panel {
+  width: 450px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto; /* MODIFICATION: Make the left panel scrollable if content overflows */
+  border-right: 1px solid #30363d;
+  flex-shrink: 0;
+}
+
+.right-panel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column; /* Stack map on top of table */
+  overflow: hidden; /* Prevent this panel itself from overflowing */
+}
+
+.map-container {
+  flex-grow: 1; /* Allow the map to take all available space */
+  position: relative; /* Important for leaflet controls */
+  min-height: 0; /* A crucial flexbox property to allow shrinking */
+  padding: 10px;
+  background-color: #010409;
+}
+
+.table-container {
+  flex-shrink: 0; /* Prevent the table container from shrinking */
+  border-top: 1px solid #30363d;
+  background-color: #161b22;
+}
+
+
+/* Generic Card Style */
+.card {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+}
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  color: #58a6ff;
+  font-size: 1.1rem;
+}
+.card .placeholder {
+    color: #8b949e;
+    text-align: center;
+    padding: 20px;
+}
+
+/* File Upload Panel */
+.file-label {
+    background-color: #238636; color: white; padding: 10px 15px;
+    border-radius: 6px; cursor: pointer; display: block;
+    text-align: center; transition: background-color 0.2s;
+}
+.file-label:hover { background-color: #2ea043; }
+.file-list {
+    margin: 15px 0; max-height: 200px; overflow-y: auto;
+    background-color: #0d1117; border: 1px solid #30363d;
+    border-radius: 6px; padding: 10px;
+}
+.file-list ul { list-style: none; padding: 0; margin: 0; }
+.file-list li { padding: 4px; font-size: 0.85rem; }
+.card button {
+    width: 100%; padding: 10px; font-size: 1rem;
+    font-weight: 600; background-color: #238636;
+    color: white; border: 1px solid #30363d;
+    border-radius: 6px; cursor: pointer; transition: background-color 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.card button:disabled { background-color: #30363d; color: #8b949e; cursor: not-allowed; }
+
+/* Playback Controls */
+.playback-controls .timestamp-display {
+    text-align: center; font-size: 1.2rem; color: #c9d1d9;
+    margin-bottom: 15px; background-color: #0d1117;
+    padding: 8px; border-radius: 6px;
+}
+.time-slider { width: 100%; margin-bottom: 15px; }
+.buttons-container { display: flex; justify-content: center; gap: 15px; }
+.buttons-container button { width: auto; padding: 10px 15px; }
+.play-pause-btn { background-color: #58a6ff; }
+.play-pause-btn:hover { background-color: #79c0ff; }
+.direction-control { margin-top: 15px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.direction-control label { font-weight: 600; color: #8b949e; }
+.direction-select {
+  background-color: #0d1117; color: #c9d1d9; border: 1px solid #30363d;
+  border-radius: 6px; padding: 8px; font-size: 0.9rem;
+}
+
+/* Track Inspector */
+.track-inspector {
+  flex-shrink: 0; /* Prevent inspector from being squashed by other content in left panel */
+}
+.track-history-list { max-height: 300px; overflow-y: auto; } /* Give inspector a max height */
+.history-step { border-bottom: 1px solid #30363d; padding: 10px 0; }
+.history-step:last-child { border-bottom: none; }
+.history-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.status-badge {
+  padding: 3px 8px; border-radius: 12px; font-size: 0.75rem; font-weight: bold;
+}
+.status-persisted { background-color: #3fb9504d; color: #56d364; }
+.status-newly_formed { background-color: #6e76814d; color: #c9d1d9; }
+.status-dissipated { background-color: #f851494d; color: #ff8b85; }
+.history-details { display: flex; justify-content: space-between; font-size: 0.9rem; color: #8b949e; }
+.history-details div { display: flex; align-items: center; gap: 5px; }
+
+/* Frame Data Table */
+.frame-data-table { border-radius: 0; border: none; }
+.table-wrapper { max-height: 250px; overflow: auto; border: 1px solid #30363d; border-radius: 6px; }
+.results-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.results-table th, .results-table td {
+  padding: 10px 12px; text-align: left;
+  border-bottom: 1px solid #30363d; white-space: nowrap;
+}
+.results-table th { background-color: #0d1117; position: sticky; top: 0; z-index: 1; }
+.results-table tbody tr:hover { background-color: #22272e; }
+.results-table tbody tr.active {
+  background-color: #58a6ff30; color: #58a6ff; font-weight: 600;
+}
+.results-table tbody tr { cursor: pointer; }
+.results-table td[class^="status-"] {
+  font-weight: bold; text-align: center; border-radius: 4px; padding: 8px;
+}
+.status-parent { background-color: #f8514933; color: #ff8b85; }
+.status-child { background-color: #f7a40933; color: #f7b731; }
+.status-independent { background-color: #2ea04333; color: #56d364; }
+
+/* Map & General */
+.leaflet-container { border-radius: 8px; }
+.tcc-label {
+    background-color: rgba(0, 0, 0, 0.7); border: none;
+    border-radius: 5px; color: white; font-size: 12px;
+    font-weight: bold; padding: 2px 5px; box-shadow: none;
+}
+.error-message { color: #f85149; font-weight: bold; }
+.leaflet-control-custom button {
+  background-color: white; border: 2px solid rgba(0,0,0,0.2);
+  border-radius: 4px; width: 30px; height: 30px; display: flex;
+  align-items: center; justify-content: center; cursor: pointer; font-size: 1.2em;
+}
+.leaflet-control-custom button:hover { background-color: #f4f4f4; }
+.leaflet-control-custom button.locked { background-color: #58a6ff; color: white; }
+.leaflet-control-custom button.locked:hover { background-color: #79c0ff; }

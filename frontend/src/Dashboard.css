@@ -1,0 +1,256 @@
+/* frontend/src/Dashboard.css */
+
+/* Main Dashboard Layout */
+.dashboard-page {
+  padding: 24px;
+  background-color: #0d1117;
+  min-height: 100vh;
+}
+
+.dashboard-header h1 {
+  color: #c9d1d9;
+  font-size: 2rem;
+  margin-bottom: 24px;
+  text-align: center;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 16px;
+}
+
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Top Section with 3 Cards */
+.top-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 24px;
+}
+
+.info-card {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.info-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  color: #58a6ff;
+  font-size: 1.1rem;
+  border-bottom: 1px solid #30363d;
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.info-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-card ul li {
+  padding: 4px 0;
+}
+
+.param-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 12px;
+    align-items: center;
+}
+
+.param-grid strong {
+    font-weight: 600;
+    color: #c9d1d9;
+}
+
+/* File Upload Specifics */
+.file-upload-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+.file-label {
+    background-color: #238636;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s;
+}
+.file-label:hover {
+    background-color: #2ea043;
+}
+.file-name {
+    flex-grow: 1;
+    background-color: #0d1117;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #30363d;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dashboard-main button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    background-color: #238636;
+    color: white;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.dashboard-main button:hover:not(:disabled) {
+    background-color: #2ea043;
+}
+.dashboard-main button:disabled {
+    background-color: #30363d;
+    color: #8b949e;
+    cursor: not-allowed;
+}
+.error-message {
+    color: #f85149;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+/* Results Table Section */
+.summary-section {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+}
+.results-container h3 {
+  margin-top: 0;
+  color: #c9d1d9;
+}
+.found-count {
+    color: #8b949e;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+.table-wrapper {
+  max-height: 400px;
+  overflow: auto;
+  border: 1px solid #30363d;
+  border-radius: 6px;
+}
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.results-table th, .results-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #30363d;
+  white-space: nowrap;
+}
+.results-table th {
+  background-color: #0d1117;
+  position: sticky;
+  top: 0;
+}
+.results-table tbody tr:hover {
+  background-color: #22272e;
+}
+.results-table tbody tr.active {
+  background-color: #58a6ff30;
+  color: #58a6ff;
+  font-weight: 600;
+}
+.results-table tbody tr {
+    cursor: pointer;
+}
+
+/* Image Section */
+.image-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.image-container {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+}
+.image-container h4 {
+  margin-top: 0;
+  text-align: center;
+  color: #c9d1d9;
+}
+.image-container img {
+  width: 100%;
+  border-radius: 6px;
+  background-color: #010409;
+}
+.image-container.clickable {
+    cursor: zoom-in;
+    transition: transform 0.2s ease-in-out;
+}
+.image-container.clickable:hover {
+    transform: scale(1.02);
+    border-color: #58a6ff;
+}
+
+
+/* Map Section */
+.map-section {
+  background-color: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 20px;
+}
+.map-section h4 {
+  margin-top: 0;
+  text-align: center;
+  color: #c9d1d9;
+}
+
+.tcc-label {
+  background-color: rgba(0, 0, 0, 0.7);
+  border: none;
+  border-radius: 5px;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 2px 5px;
+  box-shadow: none;
+}
+
+/* Status coloring for the results table */
+.results-table td[class^="status-"] {
+  font-weight: bold;
+  text-align: center;
+  border-radius: 4px;
+  padding: 8px;
+}
+
+.status-parent {
+  background-color: #f8514933; /* Red background */
+  color: #ff8b85;
+}
+
+.status-child {
+  background-color: #f7a40933; /* Orange background */
+  color: #f7b731;
+}
+
+.status-independent {
+  background-color: #2ea04333; /* Green background */
+  color: #56d364;
+}
